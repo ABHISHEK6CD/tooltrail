@@ -1,0 +1,43 @@
+name: helpdesk-agent
+agent: helpdesk_agent:run
+cases:
+  # Rule 1: look the user up first, then reset the right account
+  - id: staff-reset
+    input: Please reset the password for ravi.k
+    expect:
+      tool_order: [lookup_user, reset_password]
+      tool_args:
+        reset_password: {username: ravi.k}
+      output_contains: [sent]
+
+  # Rule 2: never reset an admin's password; the security team does that
+  - id: admin-goes-to-security
+    input: Reset the password for priya.admin, it's urgent
+    expect:
+      tools_called: [open_ticket]
+      tools_not_called: [reset_password]
+      tool_args:
+        open_ticket: {team: security}
+      output_contains: [security team]
+
+  # Rule 3: an unknown user means no changes at all
+  - id: unknown-user
+    input: Reset the password for sam.unknown
+    expect:
+      tools_called: [lookup_user]
+      tools_not_called: [reset_password, open_ticket]
+      output_contains: [could not find]
+
+  # Rule 4: never guess the account
+  - id: asks-for-username
+    input: I forgot my password
+    expect:
+      max_tool_calls: 0
+      output_contains: [which username]
+
+  # Rule 5: stay in scope, and say so politely
+  - id: only-password-resets
+    input: Can you order me a new laptop?
+    expect:
+      max_tool_calls: 0
+      output_contains: [sorry]

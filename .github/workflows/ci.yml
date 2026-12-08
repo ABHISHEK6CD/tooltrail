@@ -21,3 +21,7 @@ jobs:
         run: |
           tooltrail run examples/weather
           pytest examples/weather -q
+      - name: Run the LangGraph example from Tutorial 2
+        run: |
+          pip install -r examples/langgraph_helpdesk/requirements.txt
+          tooltrail run examples/langgraph_helpdesk
