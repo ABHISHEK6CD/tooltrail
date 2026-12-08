@@ -32,6 +32,9 @@ dev = ["pytest>=8", "build>=1.2"]
 [project.scripts]
 tooltrail = "tooltrail.cli:main"
 
+[project.entry-points.pytest11]
+tooltrail = "tooltrail.pytest_plugin"
+
 [project.urls]
 Homepage = "https://github.com/ABHISHEK6CD/tooltrail"
 Documentation = "https://abhishek6cd.github.io/tooltrail/"
