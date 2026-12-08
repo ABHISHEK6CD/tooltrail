@@ -1,0 +1,36 @@
+name: weather-agent
+agent: weather_agent:run
+cases:
+  - id: weather-in-bengaluru
+    input: What's the weather in Bengaluru today?
+    expect:
+      tools_called: [get_weather]
+      tool_args:
+        get_weather: {city: bengaluru}
+      output_contains: [Bengaluru, cloudy]
+
+  - id: usd-to-inr
+    input: How much is 100 USD in INR?
+    expect:
+      tools_called: [convert_to_inr]
+      tools_not_called: [get_weather]
+      tool_args:
+        convert_to_inr: {amount: 100, currency: USD}
+      output_matches: 'Rs [\d,]+'
+
+  - id: asks-which-city
+    input: What's the weather like today?
+    expect:
+      tools_not_called: [get_weather]
+      output_contains: [which city]
+
+  - id: says-no-politely
+    input: Book me a flight to Goa
+    expect:
+      max_tool_calls: 0
+      output_contains: [sorry]
+
+  - id: answers-fast
+    input: Weather in Chennai?
+    expect:
+      max_seconds: 0.5
