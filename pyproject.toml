@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tooltrail"
+dynamic = ["version"]
+description = "Test your AI agents like normal code: tool calls, answers, time and cost, in simple YAML."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abhishek CD" }]
+keywords = ["ai", "agents", "llm", "testing", "evaluation", "pytest"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["pyyaml>=6", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+judge = ["google-genai>=1.0"]
+dev = ["pytest>=8", "build>=1.2"]
+
+[project.scripts]
+tooltrail = "tooltrail.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ABHISHEK6CD/tooltrail"
+Documentation = "https://abhishek6cd.github.io/tooltrail/"
+Issues = "https://github.com/ABHISHEK6CD/tooltrail/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "tooltrail.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
